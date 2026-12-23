@@ -1,0 +1,31 @@
+{
+  "logo": {
+    "source": "kali",
+    "padding": { "right": 3 }
+  },
+  "display": {
+    "separator": ": ",
+    "color": { "keys": "blue" }
+  },
+  "modules": [
+    "title",
+    "separator",
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "display",
+    "de",
+    "wm",
+    "theme",
+    "icons",
+    "terminal",
+    "cpu",
+    "gpu",
+    "memory",
+    "break",
+    "colors"
+  ]
+}

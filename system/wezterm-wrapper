@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ "$1" = "-e" ]; then
+  shift
+  exec flatpak run org.wezfurlong.wezterm start -- "$@"
+fi
+exec flatpak run org.wezfurlong.wezterm "$@"

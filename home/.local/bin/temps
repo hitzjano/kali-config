@@ -1,0 +1,13 @@
+#!/bin/bash
+tput civis; trap 'tput cnorm' EXIT
+while true; do
+  out=$(sensors | awk '
+    NF && !/:/ {chip=$0; shown=0; next}
+    /°C/ {
+      if (!shown) { printf "\n \033[1;36m%s\033[0m\n", chip; shown=1 }
+      split($0, a, ":"); v=a[2]; sub(/ *\(.*/, "", v); gsub(/ /, "", v)
+      printf "   %-16s %8s\n", a[1], v
+    }')
+  tput cup 0 0; printf '%s\n' "$out"; tput ed
+  sleep 1
+done
