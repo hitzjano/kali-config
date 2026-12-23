@@ -258,7 +258,6 @@ if [ -f /etc/zsh_command_not_found ]; then
     . /etc/zsh_command_not_found
 fi
 python3 ~/.local/bin/fetch-anim.py
-alias bambu='flatpak run com.bambulab.BambuStudio &>/dev/null &!'
 alias brave='brave-browser &>/dev/null &!'
 alias vpn='flatpak run com.protonvpn.www &>/dev/null &!'
 alias pass='proton-pass &>/dev/null & disown'

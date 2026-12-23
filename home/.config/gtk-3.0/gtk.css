@@ -1,0 +1,22 @@
+@define-color theme_base_color rgba(12, 42, 58, 1);
+@define-color theme_bg_color rgba(12, 42, 58, 1);
+@define-color theme_selected_bg_color #1e7ca8;
+
+.thunar, .thunar paned, .thunar box, .thunar grid,
+.thunar scrolledwindow, .thunar viewport, .thunar notebook, .thunar stack,
+.thunar treeview.view, .thunar .view, .thunar iconview,
+.thunar .sidebar, .thunar placessidebar, .thunar placessidebar list,
+.thunar placessidebar row, .thunar statusbar, .thunar .standard-view {
+  background-color: rgba(12, 42, 58, 1);
+  background-image: none;
+}
+
+.thunar menubar, .thunar toolbar, .thunar .titlebar {
+  background-color: rgba(30, 124, 168, 1);
+  background-image: none;
+}
+
+.thunar .view:selected, .thunar row:selected, .thunar iconview:selected {
+  background-color: #1e7ca8;
+  color: #ffffff;
+}

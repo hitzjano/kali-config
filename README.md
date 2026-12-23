@@ -12,7 +12,8 @@ Am besten in einer laufenden XFCE-Sitzung starten, als normaler Benutzer (nicht 
 
 **Aussehen**
 - Hintergrundbild `kali-linux-sn.jpg` (dazu `offsec-wallpaper_man.jpg` in `~/Pictures/wallpaper`)
-- GTK-Theme Colloid-Teal-Dark, Fensterrahmen Colloid-Teal-Dark-Blau
+- GTK-Theme Colloid-Teal-Dark, Fensterrahmen Colloid-Teal-Dark-Blau (blaue Fensterknöpfe)
+- Eigene Farben in `gtk.css`: blaue Auswahl und blaues Thunar
 - Icons Papirus-Dark, Schriften Fira Code und Cantarell
 
 **Terminal**
