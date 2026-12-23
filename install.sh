@@ -26,11 +26,18 @@ sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg \
   https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
 sudo cp "$REPO/system/brave-browser-release.sources" /etc/apt/sources.list.d/
 sudo extrepo enable librewolf || warn "extrepo konnte LibreWolf nicht aktivieren"
+
+blau "Paketquelle: Claude Desktop"
+sudo curl -fsSLo /usr/share/keyrings/claude-desktop-archive-keyring.asc \
+  https://downloads.claude.ai/claude-desktop/key.asc
+sudo cp "$REPO/system/claude-desktop.list" /etc/apt/sources.list.d/
 sudo apt-get update
 
 PAKETE=(
   # Browser
   brave-browser librewolf
+  # Apps
+  claude-desktop
   # Shell & Terminal
   zsh fastfetch tmux python3 flatpak git
   # Terminal-Tools
@@ -51,6 +58,18 @@ done
 blau "Installiere ${#VORHANDEN[@]} Pakete"
 sudo apt-get install -y "${VORHANDEN[@]}" || warn "apt install hatte Fehler"
 
+# ---------------------------------------------------------------- Proton
+blau "Proton Pass"
+if ! dpkg -s proton-pass >/dev/null 2>&1; then
+  TMP=$(mktemp -d)
+  if curl -fsSLo "$TMP/ProtonPass.deb" https://proton.me/download/PassDesktop/linux/x64/ProtonPass.deb; then
+    sudo apt-get install -y "$TMP/ProtonPass.deb" || warn "Proton Pass konnte nicht installiert werden"
+  else
+    warn "Proton Pass Download fehlgeschlagen"
+  fi
+  rm -rf "$TMP"
+fi
+
 # ---------------------------------------------------------------- Brave-Erweiterungen
 blau "Brave: Dark Reader und Proton Pass"
 sudo mkdir -p /etc/brave/policies/managed
@@ -60,6 +79,8 @@ sudo cp "$REPO/system/brave-policy.json" /etc/brave/policies/managed/kali-config
 blau "WezTerm (Flatpak) als Standard-Terminal"
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 sudo flatpak install -y flathub org.wezfurlong.wezterm || warn "WezTerm-Flatpak fehlgeschlagen"
+blau "Proton VPN (Flatpak)"
+sudo flatpak install -y flathub com.protonvpn.www || warn "Proton-VPN-Flatpak fehlgeschlagen"
 sudo install -m 755 "$REPO/system/wezterm-wrapper" /usr/local/bin/wezterm
 sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator /usr/local/bin/wezterm 60
 sudo update-alternatives --set x-terminal-emulator /usr/local/bin/wezterm
@@ -83,7 +104,8 @@ find . -type f | while read -r f; do
   cp "$f" "$ziel"
 done
 cd "$REPO"
-sed -i "s#__HOME__#$HOME#g" "$HOME"/.config/xfce4/xfconf/xfce-perchannel-xml/*.xml
+sed -i "s#__HOME__#$HOME#g" "$HOME"/.config/xfce4/xfconf/xfce-perchannel-xml/*.xml \
+  "$HOME"/.config/xfce4/panel/launcher-*/*.desktop
 chmod +x "$HOME"/.local/bin/*
 grep -q 'cargo/env' "$HOME/.zshenv" 2>/dev/null || echo '[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"' >> "$HOME/.zshenv"
 

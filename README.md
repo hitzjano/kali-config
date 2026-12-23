@@ -30,6 +30,11 @@ Am besten in einer laufenden XFCE-Sitzung starten, als normaler Benutzer (nicht 
 - Brave als Standard-Browser, mit Dark Reader und Proton Pass
 - LibreWolf
 
+**Apps**
+- Claude Desktop, mit Knopf im Panel
+- Proton Pass
+- Proton VPN (Flatpak)
+
 **XFCE**
 - Panel, Tastenkürzel, Thunar, Energieverwaltung, Bildschirmschoner, Benachrichtigungen
 - Tastatur-Layout Schweiz (`ch`)
