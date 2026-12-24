@@ -1,64 +1,65 @@
 # kali-config
 
-Richtet ein frisches Kali Linux (XFCE) so ein wie meinen Laptop.
+Sets up a fresh Kali Linux (XFCE) the way my laptop is set up.
 
 ```bash
 git clone https://github.com/hitzjano/kali-config && ./kali-config/install.sh
 ```
 
-Zuerst kommt eine Frage: **Alles installieren** oder **Auswählen**. Bei „Auswählen“ siehst du zwei Listen. In der ersten stehen die Programme und Tools, in der zweiten die Einstellungen und das Aussehen. Alles ist vorausgewählt, mit der Leertaste wählst du ab, was du nicht willst. Ohne Fragen geht es mit `./kali-config/install.sh --alles`.
+First you get a question: **Install everything** or **Choose**. With "Choose" you see two lists: programs and tools first, then settings and appearance. Everything is preselected; press Space to deselect what you don't want. To skip the questions, run `./kali-config/install.sh --all`.
 
-Am besten in einer laufenden XFCE-Sitzung starten, als normaler Benutzer (nicht mit sudo). Danach einmal ab- und wieder anmelden. Dateien, die schon da waren, kommen vorher nach `~/.kali-config-backup-<datum>`.
+Run it as a normal user (not with sudo), ideally inside a running XFCE session. Log out and back in afterwards. Files that already exist are first copied to `~/.kali-config-backup-<date>`.
 
-## Was eingerichtet wird
+## What gets set up
 
-**Aussehen**
-- Hintergrundbild `kali-linux-sn.jpg` (dazu `offsec-wallpaper_man.jpg` in `~/Pictures/wallpaper`)
-- GTK-Theme Colloid-Teal-Dark, Fensterrahmen Colloid-Teal-Dark-Blau (blaue Fensterknöpfe)
-- Eigene Farben in `gtk.css`: blaue Auswahl und blaues Thunar
-- Icons Papirus-Dark, Schriften Fira Code und Cantarell
+**Appearance**
+- Wallpaper `kali-linux-sn.jpg` (plus `offsec-wallpaper_man.jpg` in `~/Pictures/wallpaper`)
+- GTK theme Colloid-Teal-Dark, window borders Colloid-Teal-Dark-Blue (blue window buttons)
+- Custom colours in `gtk.css`: blue selection and blue Thunar
+- Papirus-Dark icons, Fira Code and Cantarell fonts
 
 **Terminal**
-- WezTerm (Flatpak) als Standard-Terminal mit eigener `wezterm.lua`:
-  - Farbschema Isotope dark mit Hintergrund `#0b0f14` und blauem Cursor
-  - durchsichtig, wenn das Fenster keinen Fokus hat
-  - F7: zum nächsten Favoriten-Farbschema
-  - F8: Farbschema nach Nummer wählen
-  - F9/F10: alle dunklen Farbschemen durchblättern
-- zsh mit Aliasen und `thefuck`
-- fastfetch mit Kali-Logo und animierter Farbwelle (`fetch-anim.py`)
-- tmux: Maus an, ohne Statusleiste, mit blauen Rahmen
+- WezTerm (Flatpak) as default terminal with a custom `wezterm.lua`:
+  - Isotope dark colour scheme with background `#0b0f14` and a blue cursor
+  - transparent when the window is not focused
+  - F7: next favourite colour scheme
+  - F8: pick a colour scheme by number
+  - F9/F10: browse all dark colour schemes
+- zsh with aliases and `thefuck`
+- fastfetch with the Kali logo and an animated colour wave (`fetch-anim.py`)
+- tmux: mouse on, no status bar, blue pane borders
 
-**Browser**
-- Brave als Standard-Browser, mit Dark Reader und Proton Pass
+**Browsers**
+- Brave as default browser, with Dark Reader and Proton Pass
 - LibreWolf
 
 **Apps**
-- Claude Desktop, mit Knopf im Panel
+- Claude Desktop, with a button in the panel
 - Proton Pass
 - Proton VPN (Flatpak)
 - AnyDesk
 
 **XFCE**
-- Panel, Tastenkürzel, Thunar, Energieverwaltung, Bildschirmschoner, Benachrichtigungen
-- Tastatur-Layout Schweiz (`ch`)
-- Fenster kacheln: `Super+Alt+1/2/3` für Drittel, `Super+Alt+U/I/J/K` für Viertel
-- `Super+L` sperrt den Bildschirm und geht in den Schlafmodus
-- i3-Konfiguration als zweite Sitzung
+- Panel, keyboard shortcuts, Thunar, power manager, screensaver, notifications
+- Keyboard layout Swiss (`ch`)
+- Window tiling: `Super+Alt+1/2/3` for thirds, `Super+Alt+U/I/J/K` for quarters
+- `Super+L` locks the screen and suspends
+- i3 config as a second session
 
-**Terminal-Tools**
+**Terminal tools**
 
-| Tool | Wofür |
+| Tool | Purpose |
 |---|---|
-| `btop` | Systemmonitor |
-| `s-tui`, `sensors` | CPU-Last und Temperaturen |
-| `thefuck` | letzten falschen Befehl korrigieren |
-| `tldr` | kurze Anleitungen zu Befehlen |
-| `lazygit` | Git in der Konsole |
-| `ncdu` | Speicherverbrauch anzeigen |
-| `fortune` | zufällige Sprüche |
-| `dashboard` | tmux mit btop, Temperaturen, CPU-Frequenz und einer Shell |
-| `temps`, `cpufreq` | Live-Anzeige der Temperaturen und CPU-Frequenzen |
+| `btop` | system monitor |
+| `s-tui`, `sensors` | CPU load and temperatures |
+| `thefuck` | corrects the last mistyped command |
+| `tldr` | short command help |
+| `lazygit` | Git in the terminal |
+| `ncdu` | disk usage |
+| `fortune` | random quotes |
+| `dashboard` | tmux with btop, temperatures, CPU frequency and a shell |
+| `temps`, `cpufreq` | live temperatures and CPU frequencies |
+| `tile` | moves the active window into a grid cell |
 | `claude` | Claude Code |
-| `rustup`/`cargo`, `npm` | Rust und Node, dazu `openwhip` |
-| `xdotool`, `wmctrl`, `xfreerdp3`, `idevice*` | Fenstersteuerung, RDP, iPhone über USB |
+| `rustup`/`cargo`, `npm` | Rust and Node, plus `openwhip` |
+| `xdotool`, `wmctrl`, `xfreerdp3`, `idevice*` | window control, RDP, iPhone over USB |

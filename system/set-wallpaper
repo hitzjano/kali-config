@@ -1,17 +1,17 @@
 #!/bin/bash
-# Setzt das Hintergrundbild auf allen Monitoren und Arbeitsflaechen (XFCE).
-BILD="${1:-$HOME/Pictures/wallpaper/kali-linux-sn.jpg}"
+# Sets the wallpaper on all monitors and workspaces (XFCE).
+IMAGE="${1:-$HOME/Pictures/wallpaper/kali-linux-sn.jpg}"
 command -v xfconf-query >/dev/null || exit 1
 xfconf-query -c xfce4-desktop -l >/dev/null 2>&1 || exit 1
 WS=$(xfconf-query -c xfwm4 -p /general/workspace_count 2>/dev/null || echo 4)
 for mon in $(xrandr --listmonitors | awk 'NR>1 {print $NF}'); do
   for ((i=0; i<WS; i++)); do
     p="/backdrop/screen0/monitor$mon/workspace$i"
-    xfconf-query -c xfce4-desktop -p "$p/last-image"  -n -t string -s "$BILD"
+    xfconf-query -c xfce4-desktop -p "$p/last-image"  -n -t string -s "$IMAGE"
     xfconf-query -c xfce4-desktop -p "$p/image-style" -n -t int    -s 5
   done
 done
-# bereits vorhandene Eintraege ebenfalls umstellen
+# also update entries that already exist
 for p in $(xfconf-query -c xfce4-desktop -l | grep 'last-image$'); do
-  xfconf-query -c xfce4-desktop -p "$p" -s "$BILD"
+  xfconf-query -c xfce4-desktop -p "$p" -s "$IMAGE"
 done

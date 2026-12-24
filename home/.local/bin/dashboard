@@ -6,7 +6,7 @@ T=$(tmux split-window -h -t "$B" -l 50% -P -F '#{pane_id}' "$HOME/.local/bin/tem
 SH=$(tmux split-window -v -t "$T" -l 55% -P -F '#{pane_id}' zsh)
 C=$(tmux split-window -h -t "$T" -l 50% -P -F '#{pane_id}' "$HOME/.local/bin/cpufreq")
 tmux select-pane -t "$B"  -T "System"
-tmux select-pane -t "$T"  -T "Temperaturen"
-tmux select-pane -t "$C"  -T "CPU-Frequenz"
+tmux select-pane -t "$T"  -T "Temperatures"
+tmux select-pane -t "$C"  -T "CPU frequency"
 tmux select-pane -t "$SH" -T "kali"
 tmux attach -t $S
