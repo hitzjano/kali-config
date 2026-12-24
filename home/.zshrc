@@ -257,9 +257,9 @@ fi
 if [ -f /etc/zsh_command_not_found ]; then
     . /etc/zsh_command_not_found
 fi
-python3 ~/.local/bin/fetch-anim.py
+[ -f ~/.local/bin/fetch-anim.py ] && command -v fastfetch >/dev/null && python3 ~/.local/bin/fetch-anim.py
 alias brave='brave-browser &>/dev/null &!'
 alias vpn='flatpak run com.protonvpn.www &>/dev/null &!'
 alias pass='proton-pass &>/dev/null & disown'
 alias wez='flatpak run org.wezfurlong.wezterm &>/dev/null &!'
-eval "$(thefuck --alias)"
+command -v thefuck >/dev/null && eval "$(thefuck --alias)"

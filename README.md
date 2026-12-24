@@ -6,6 +6,8 @@ Richtet ein frisches Kali Linux (XFCE) so ein wie meinen Laptop.
 git clone https://github.com/hitzjano/kali-config && ./kali-config/install.sh
 ```
 
+Zuerst kommt eine Frage: **Alles installieren** oder **Auswählen**. Bei „Auswählen“ siehst du zwei Listen. In der ersten stehen die Programme und Tools, in der zweiten die Einstellungen und das Aussehen. Alles ist vorausgewählt, mit der Leertaste wählst du ab, was du nicht willst. Ohne Fragen geht es mit `./kali-config/install.sh --alles`.
+
 Am besten in einer laufenden XFCE-Sitzung starten, als normaler Benutzer (nicht mit sudo). Danach einmal ab- und wieder anmelden. Dateien, die schon da waren, kommen vorher nach `~/.kali-config-backup-<datum>`.
 
 ## Was eingerichtet wird
@@ -35,6 +37,7 @@ Am besten in einer laufenden XFCE-Sitzung starten, als normaler Benutzer (nicht 
 - Claude Desktop, mit Knopf im Panel
 - Proton Pass
 - Proton VPN (Flatpak)
+- AnyDesk
 
 **XFCE**
 - Panel, Tastenkürzel, Thunar, Energieverwaltung, Bildschirmschoner, Benachrichtigungen
